@@ -12,6 +12,14 @@ node server.js
 
 Abra http://localhost:3000/aulas. Não precisa de `.env`: o caminho do banco está no `prisma/schema.prisma`.
 
+## Testes
+
+```bash
+npm test
+```
+
+Testam os services com repositories falsos (sem banco) e a validação da data.
+
 ## Camadas
 
 `rota -> validação -> controller -> service -> repository -> banco`
