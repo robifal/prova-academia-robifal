@@ -1,0 +1,26 @@
+<%# recebe { titulo, aulas }, cada aula com o studio %>
+<div class="page-header">
+  <h1>Aulas</h1>
+</div>
+
+<% if (aulas.length === 0) { %>
+  <p class="vazio">Nenhuma aula cadastrada.</p>
+<% } else { %>
+  <table class="table">
+    <thead>
+      <tr><th>#</th><th>Título</th><th>Data</th><th>Vagas</th><th>Studio</th><th>Bairro</th></tr>
+    </thead>
+    <tbody>
+      <% aulas.forEach((aula) => { %>
+        <tr>
+          <td><%= aula.id %></td>
+          <td><%= aula.titulo %></td>
+          <td><%= aula.data %></td>
+          <td><%= aula.vagas %></td>
+          <td><%= aula.studio.nome %></td>
+          <td><%= aula.studio.bairro %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>

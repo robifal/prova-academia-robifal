@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// caminho fixo: sobe sem precisar de .env
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// 1-N: um Studio oferece varias Aulas
+model Studio {
+  id     Int    @id @default(autoincrement())
+  nome   String
+  bairro String
+  aulas  Aula[]
+}
+
+// a chave estrangeira (studioId) fica no lado N
+model Aula {
+  id         Int         @id @default(autoincrement())
+  titulo     String
+  data       String
+  vagas      Int
+  studioId   Int
+  studio     Studio      @relation(fields: [studioId], references: [id])
+  matriculas Matricula[]
+}
+
+model Aluno {
+  id         Int         @id @default(autoincrement())
+  nome       String
+  email      String      @unique
+  matriculas Matricula[]
+}
+
+// N-N: a juncao liga um Aluno a uma Aula
+model Matricula {
+  id      Int   @id @default(autoincrement())
+  alunoId Int
+  aulaId  Int
+  aluno   Aluno @relation(fields: [alunoId], references: [id])
+  aula    Aula  @relation(fields: [aulaId], references: [id])
+
+  @@unique([alunoId, aulaId])
+}

@@ -1,0 +1,21 @@
+{
+  "name": "prova-academia",
+  "version": "1.0.0",
+  "description": "Academia: studios e suas aulas (Express, EJS e Prisma)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "setup": "prisma migrate deploy && prisma generate",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-ejs-layouts": "^2.5.1"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0"
+  }
+}
