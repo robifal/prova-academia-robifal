@@ -9,6 +9,10 @@ export const naoEncontrado = (req, res) => {
 
 // Erro geral (4 parâmetros = middleware de erro do Express).
 export const middlewareDeErros = (err, req, res, next) => {
+  //novas especificações do aluno Robert Alan, implementadas por IA (Claude)
+  // corpo que nao e JSON valido: erro de quem enviou, nao do servidor
+  if (err.type === 'entity.parse.failed') err = new AppError('JSON inválido no corpo da requisição', 400);
+
   const codigo = err instanceof AppError ? err.status : 500;
   if (codigo >= 500) console.error(err);
   const mensagem = err instanceof AppError
