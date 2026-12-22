@@ -22,7 +22,8 @@ export class AulasController {
 
     async pagina(req, res, next) {
         try {
-            const aulas = await this.service.listar();
+            //novas especificações do aluno Robert Alan, implementadas por IA (Claude)
+            const aulas = await this.service.listarComVagas();
             res.render('aulas/index', { titulo: 'Aulas', aulas });
         } catch (e) { next(e); }
     }

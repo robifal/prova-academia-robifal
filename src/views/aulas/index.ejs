@@ -1,4 +1,4 @@
-<%# recebe { titulo, aulas }, cada aula com o studio %>
+<%# recebe { titulo, aulas }, cada aula com o studio e as vagasRestantes %>
 <div class="page-header">
   <h1>Aulas</h1>
 </div>
@@ -16,7 +16,14 @@
           <td><%= aula.id %></td>
           <td><%= aula.titulo %></td>
           <td><%= aula.data %></td>
-          <td><%= aula.vagas %></td>
+          <td>
+            <%# novas especificações do aluno Robert Alan, implementadas por IA (Claude) %>
+            <% if (aula.vagasRestantes > 0) { %>
+              <span class="badge badge-livre"><%= aula.vagasRestantes %> de <%= aula.vagas %></span>
+            <% } else { %>
+              <span class="badge badge-lotada">Lotada</span>
+            <% } %>
+          </td>
           <td><%= aula.studio.nome %></td>
           <td><%= aula.studio.bairro %></td>
         </tr>
